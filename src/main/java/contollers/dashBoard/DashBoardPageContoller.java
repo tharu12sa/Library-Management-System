@@ -88,6 +88,7 @@ public class DashBoardPageContoller implements Initializable {
 
     @FXML
     public void btnViewOnAction(ActionEvent actionEvent) {
+        SceneManager.switchPage("/view/view_page.fxml");
     }
 
     @FXML

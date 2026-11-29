@@ -147,6 +147,7 @@ public class MemberPageController {
 
     @FXML
     void btnViewOnAction(ActionEvent event) {
+        SceneManager.switchPage("/view/view_page.fxml");
 
     }
 
