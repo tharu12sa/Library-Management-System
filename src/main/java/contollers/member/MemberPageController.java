@@ -64,6 +64,7 @@ public class MemberPageController {
 
     @FXML
     void btnClearOnAction(ActionEvent event) {
+        clearFields();
 
     }
 
@@ -123,7 +124,7 @@ public class MemberPageController {
 
             if (isAdded) {
                 new Alert(Alert.AlertType.INFORMATION, "Member Added Successfully!\nMember ID: " + memberID).show();
-                //clearFields();
+                clearFields();
             } else {
                 new Alert(Alert.AlertType.ERROR, "Failed to Add member!").show();
             }
@@ -131,6 +132,15 @@ public class MemberPageController {
             new Alert(Alert.AlertType.ERROR, "Error: " + e.getMessage()).show();
         }
 
+    }
+
+    private void clearFields() {
+        txtMemberID.clear();
+        txtName.clear();
+        txtNIC.clear();
+        dateBirth.setValue(null);
+        txtAddress.clear();
+        txtEmail.clear();
     }
 
 
