@@ -23,7 +23,7 @@ public class AddMemberController {
             ResultSet resultSet = preparedStatement.executeQuery();
 
             if (resultSet.next()) {
-                String lastMemberId = resultSet.getString("book_id");
+                String lastMemberId = resultSet.getString("member_id");
                 if (lastMemberId != null && lastMemberId.length() > prefix.length()) {
                     String lastNumberStr = lastMemberId.substring(prefix.length());
                     try {
@@ -40,22 +40,18 @@ public class AddMemberController {
     }
 
 
-    public void addMember(int  member_id, String member_name, String address, String email, String nic, String birthday){
-        String sql = "INSERT INTO members(member_id,member_name,address,email,Nic,birthday)" + "VALUES(?,?,?,?,?,?)";
-        System.out.println(connection);
+    public boolean addMember(String member_id, String member_name, String nic, String email, String birthday, String address) {
+        String sql = "INSERT INTO members(member_id, member_name, nic, email, birthday, address) VALUES(?,?,?,?,?,?)";
         try {
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
-            preparedStatement.setInt(1,member_id);
-            preparedStatement.setString(2,member_name);
-            preparedStatement.setString(3,address);
-            preparedStatement.setString(4,email);
-            preparedStatement.setString(5,nic);
-            preparedStatement.setString(6, birthday);
+            preparedStatement.setString(1, member_id);
+            preparedStatement.setString(2, member_name);
+            preparedStatement.setString(3, nic);
+            preparedStatement.setString(4, email);
+            preparedStatement.setString(5, birthday);
+            preparedStatement.setString(6, address);
 
-
-
-            preparedStatement.executeUpdate();
-
+            return preparedStatement.executeUpdate() > 0;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

@@ -5,6 +5,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import scene.SceneManager;
 
+import java.time.LocalDate;
+
 public class MemberPageController {
 
     AddMemberController addMemberController = new AddMemberController();
@@ -89,8 +91,49 @@ public class MemberPageController {
 
     @FXML
     void btnSaveMemberOnAction(ActionEvent event) {
+        String memberID= txtMemberID.getText();
+        String name = txtName.getText();
+        String NIC = txtNIC.getText();
+        String email = txtEmail.getText();
+        LocalDate birthday = dateBirth.getValue();
+        String address = txtAddress.getText();
+
+        if (name == null || name.trim().isEmpty() ||
+                NIC == null || NIC.trim().isEmpty() ||
+                email == null || email.trim().isEmpty() ||
+                birthday == null || address == null || address.trim().isEmpty()){
+            new Alert(Alert.AlertType.WARNING, "Please fill in all required fields!").show();
+            return;
+        }
+
+        if (memberID == null || memberID.trim().isEmpty()) {
+            memberID = addMemberController.generateMemberID(NIC);
+            txtMemberID.setText(memberID);
+        }
+
+        try {
+            boolean isAdded = addMemberController.addMember(
+                    memberID.trim(),
+                    name.trim(),
+                    NIC.trim(),
+                    email.trim(),
+                    birthday.toString(),
+                    address.trim()
+            );
+
+            if (isAdded) {
+                new Alert(Alert.AlertType.INFORMATION, "Member Added Successfully!\nMember ID: " + memberID).show();
+                //clearFields();
+            } else {
+                new Alert(Alert.AlertType.ERROR, "Failed to Add member!").show();
+            }
+        }catch (Exception e) {
+            new Alert(Alert.AlertType.ERROR, "Error: " + e.getMessage()).show();
+        }
 
     }
+
+
 
     @FXML
     void btnViewOnAction(ActionEvent event) {
@@ -109,7 +152,7 @@ public class MemberPageController {
             String memberID = addMemberController.generateMemberID(NIC);
             txtMemberID.setText(memberID);
         }catch (Exception e){
-            new Alert(Alert.AlertType.ERROR, "Failed to generate Book ID: " + e.getMessage()).show();
+            new Alert(Alert.AlertType.ERROR, "Failed to generate Member ID: " + e.getMessage()).show();
         }
     }
 }
