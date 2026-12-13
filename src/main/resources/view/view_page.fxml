@@ -51,23 +51,22 @@
                     </VBox.margin>
                 </Button>
             </children></VBox>
-      <Pane layoutX="227.0" layoutY="47.0" prefHeight="59.0" prefWidth="653.0">
+      <Pane layoutX="238.0" layoutY="115.0" prefHeight="59.0" prefWidth="653.0">
          <children>
-            <ComboBox layoutX="220.0" layoutY="18.0" prefWidth="150.0" />
-            <TextField layoutX="438.0" layoutY="16.0" />
-            <TextField layoutX="14.0" layoutY="16.0" />
+            <ComboBox layoutX="429.0" layoutY="18.0" prefWidth="150.0" />
+            <TextField layoutX="24.0" layoutY="18.0" prefHeight="23.0" prefWidth="267.0" />
          </children>
       </Pane>
-      <Pane layoutX="238.0" layoutY="159.0" prefHeight="491.0" prefWidth="654.0">
+      <Pane layoutX="238.0" layoutY="218.0" prefHeight="432.0" prefWidth="654.0">
          <children>
-            <TableView fx:id="tblMembers" editable="true" layoutX="24.0" layoutY="14.0" prefHeight="470.0" prefWidth="622.0">
+            <TableView fx:id="tblMembers" editable="true" layoutX="22.0" layoutY="26.0" prefHeight="391.0" prefWidth="611.0">
                <columns>
-                  <TableColumn fx:id="colMemberID" prefWidth="75.0" text="Member ID" />
-                  <TableColumn fx:id="colMemberName" prefWidth="75.0" text="Name" />
-                  <TableColumn fx:id="colAddress" prefWidth="75.0" text="Address" />
-                  <TableColumn fx:id="colEmail" prefWidth="75.0" text="Email" />
-                  <TableColumn fx:id="colBirthday" prefWidth="75.0" text="birthday" />
-                  <TableColumn fx:id="colNIC" prefWidth="75.0" text="NIC" />
+                  <TableColumn fx:id="colMemberID" prefWidth="85.5999755859375" text="Member ID" />
+                  <TableColumn fx:id="colMemberName" prefWidth="123.20001220703125" text="Name" />
+                  <TableColumn fx:id="colAddress" prefWidth="113.60003662109375" text="Address" />
+                  <TableColumn fx:id="colEmail" prefWidth="103.199951171875" text="Email" />
+                  <TableColumn fx:id="colBirthday" prefWidth="100.800048828125" text="birthday" />
+                  <TableColumn fx:id="colNIC" prefWidth="83.199951171875" text="NIC" />
                </columns>
             </TableView>
          </children>
