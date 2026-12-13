@@ -4,6 +4,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
@@ -53,8 +54,9 @@
             </children></VBox>
       <Pane layoutX="238.0" layoutY="115.0" prefHeight="59.0" prefWidth="653.0">
          <children>
-            <ComboBox fx:id="cmbFilterYear" layoutX="429.0" layoutY="18.0" prefWidth="150.0" />
-            <TextField layoutX="24.0" layoutY="18.0" prefHeight="23.0" prefWidth="267.0" />
+            <ComboBox fx:id="cmbFilterYear" layoutX="345.0" layoutY="18.0" prefWidth="150.0" />
+            <TextField fx:id="txtSearch" layoutX="24.0" layoutY="18.0" prefHeight="23.0" prefWidth="267.0" />
+            <Label fx:id="lblMemberCount" layoutX="547.0" layoutY="21.0" prefHeight="15.0" prefWidth="80.0" text="Total : 0 Members" />
          </children>
       </Pane>
       <Pane layoutX="238.0" layoutY="218.0" prefHeight="432.0" prefWidth="654.0">
