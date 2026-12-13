@@ -7,6 +7,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
@@ -43,7 +44,8 @@ public class ViewPageController implements Initializable {
     @FXML
     private TableView<Map<String, String>> tblMembers;
 
-
+    @FXML
+    private ComboBox<String> cmbFilterYear;
 
     @FXML
     private TableColumn<Map<String, String>, String> colAddress;
@@ -82,7 +84,13 @@ public class ViewPageController implements Initializable {
         }
 
     }
-
+    private void loadFilterOption(){
+        ObservableList<String> years = FXCollections.observableArrayList();
+        years.add("All Years");
+        years.addAll(viewMemberController.getRegisterDate());
+        cmbFilterYear.setItems(years);
+        cmbFilterYear.setValue("All Years");
+    }
     @FXML
     void btnAddBookOnAction(ActionEvent event) {
 
@@ -123,5 +131,6 @@ public class ViewPageController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         initializeColumns();
         loadData();
+        loadFilterOption();
     }
 }

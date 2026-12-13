@@ -40,4 +40,28 @@ public class ViewMemberController {
 
         return memberList;
     }
+
+    public ObservableList<String> getRegisterDate(){
+        ObservableList<String> yearList = FXCollections.observableArrayList();
+        String sql ="SELECT DISTINCT YEAR(created_at) AS reg_year FROM members WHERE created_at IS NOT NULL" +
+                " ORDER BY reg_year DESC";
+        try {
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            ResultSet resultSet = preparedStatement.executeQuery();
+            while (resultSet.next()) {
+                String year = resultSet.getString("reg_year");
+                if (year != null && !year.isBlank()) {
+                    yearList.add(year);
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Could not load registration years from DB: " + e.getMessage());
+        }
+        if (yearList.isEmpty()) {
+            yearList.addAll("2026", "2027", "2028","2029","2030");
+        }
+
+        return yearList;
+    }
+
 }

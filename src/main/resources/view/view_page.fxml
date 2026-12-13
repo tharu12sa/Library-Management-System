@@ -53,7 +53,7 @@
             </children></VBox>
       <Pane layoutX="238.0" layoutY="115.0" prefHeight="59.0" prefWidth="653.0">
          <children>
-            <ComboBox layoutX="429.0" layoutY="18.0" prefWidth="150.0" />
+            <ComboBox fx:id="cmbFilterYear" layoutX="429.0" layoutY="18.0" prefWidth="150.0" />
             <TextField layoutX="24.0" layoutY="18.0" prefHeight="23.0" prefWidth="267.0" />
          </children>
       </Pane>
