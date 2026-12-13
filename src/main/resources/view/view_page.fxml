@@ -3,7 +3,12 @@
 <?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 
 <AnchorPane prefHeight="680.0" prefWidth="906.0" styleClass="root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="contollers.view.ViewPageController">
@@ -46,6 +51,27 @@
                     </VBox.margin>
                 </Button>
             </children></VBox>
+      <Pane layoutX="227.0" layoutY="47.0" prefHeight="59.0" prefWidth="653.0">
+         <children>
+            <ComboBox layoutX="220.0" layoutY="18.0" prefWidth="150.0" />
+            <TextField layoutX="438.0" layoutY="16.0" />
+            <TextField layoutX="14.0" layoutY="16.0" />
+         </children>
+      </Pane>
+      <Pane layoutX="238.0" layoutY="159.0" prefHeight="491.0" prefWidth="654.0">
+         <children>
+            <TableView fx:id="tblMembers" editable="true" layoutX="24.0" layoutY="14.0" prefHeight="470.0" prefWidth="622.0">
+               <columns>
+                  <TableColumn fx:id="colMemberID" prefWidth="75.0" text="Member ID" />
+                  <TableColumn fx:id="colMemberName" prefWidth="75.0" text="Name" />
+                  <TableColumn fx:id="colAddress" prefWidth="75.0" text="Address" />
+                  <TableColumn fx:id="colEmail" prefWidth="75.0" text="Email" />
+                  <TableColumn fx:id="colBirthday" prefWidth="75.0" text="birthday" />
+                  <TableColumn fx:id="colNIC" prefWidth="75.0" text="NIC" />
+               </columns>
+            </TableView>
+         </children>
+      </Pane>
     </children>
     <stylesheets>
         <URL value="@../css/main-ui.css" />

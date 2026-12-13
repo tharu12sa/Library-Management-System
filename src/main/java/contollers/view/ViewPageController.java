@@ -1,10 +1,23 @@
 package contollers.view;
 
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 
-public class ViewPageController {
+import java.net.URL;
+import java.util.Map;
+import java.util.ResourceBundle;
+
+public class ViewPageController implements Initializable {
+
+
+    ViewMemberController viewMemberController = new ViewMemberController();
 
     @FXML
     private Button btnAddBook;
@@ -28,7 +41,51 @@ public class ViewPageController {
     private Button btnView;
 
     @FXML
+    private TableView<Map<String, String>> tblMembers;
+
+
+
+    @FXML
+    private TableColumn<Map<String, String>, String> colAddress;
+
+    @FXML
+    private TableColumn<Map<String, String>, String> colBirthday;
+
+    @FXML
+    private TableColumn<Map<String, String>, String> colEmail;
+
+    @FXML
+    private TableColumn<Map<String, String>, String> colMemberID;
+
+    @FXML
+    private TableColumn<Map<String, String>, String> colMemberName;
+
+    @FXML
+    private TableColumn<Map<String, String>, String> colNIC;
+
+    private ObservableList<Map<String, String>> masterMemberList = FXCollections.observableArrayList();
+
+    private void initializeColumns() {
+        colMemberID.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getOrDefault("member_id", "")));
+        colMemberName.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getOrDefault("member_name", "")));
+        colAddress.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getOrDefault("address", "")));
+        colEmail.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getOrDefault("email", "")));
+        colBirthday.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getOrDefault("birthday", "")));
+        colNIC.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getOrDefault("nic", "")));
+    }
+
+    private void loadData() {
+        ObservableList<Map<String, String>> membersFromDb = viewMemberController.getAllMembers();
+        masterMemberList.setAll(membersFromDb);
+        if (tblMembers != null) {
+            tblMembers.setItems(masterMemberList);
+        }
+
+    }
+
+    @FXML
     void btnAddBookOnAction(ActionEvent event) {
+
 
     }
 
@@ -62,4 +119,9 @@ public class ViewPageController {
 
     }
 
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        initializeColumns();
+        loadData();
+    }
 }
