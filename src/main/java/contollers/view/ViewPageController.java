@@ -8,6 +8,7 @@ import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import scene.SceneManager;
@@ -211,66 +212,133 @@ public class ViewPageController implements Initializable {
 
         colActions.setCellFactory(column -> new TableCell<Map<String, String>, Void>() {
 
-                    private final Button btnEdit = new Button("Edit");
-                    private final Button btnDelete = new Button("Delete");
+            private final Button btnEdit = new Button("✎ Edit");
+            private final Button btnDelete = new Button("✕ Delete");
 
-                    private final Button btnSave = new Button("Save");
-                    private final Button btnCancel = new Button("Cancel");
+            private final Button btnSave = new Button("✓ Save");
+            private final Button btnCancel = new Button("✕ Cancel");
 
-                    private final HBox normalButtons = new HBox(6, btnEdit, btnDelete);
+            private final HBox normalButtons = new HBox(8, btnEdit, btnDelete);
+            private final HBox editButtons = new HBox(8, btnSave, btnCancel);
 
-                    private final HBox editButtons = new HBox(6, btnSave, btnCancel);
+            {
+                // Button alignment
+                normalButtons.setAlignment(Pos.CENTER);
+                editButtons.setAlignment(Pos.CENTER);
 
-                    {
-                        // Edit button
-                        btnEdit.setOnAction(event -> {
-                            Map<String, String> member = getTableRow().getItem();
-                            if (member != null && editingMemberId == null) {
-                                startEditing(member);
-                            }
-                        });
+                // Button styling
+                styleButton(btnEdit, "#2563EB", "#1D4ED8");
+                styleButton(btnDelete, "#DC2626", "#B91C1C");
 
-                        // Delete button
-                        btnDelete.setOnAction(event -> {
-                            Map<String, String> member = getTableRow().getItem();
-                            if (member != null) {
-                                deleteMember(member);
-                            }
-                        });
+                styleButton(btnSave, "#16A34A", "#15803D");
+                styleButton(btnCancel, "#64748B", "#475569");
 
-                        // Save button
-                        btnSave.setOnAction(event -> {
-                            Map<String, String> member = getTableRow().getItem();
-                            if (member != null) {saveMember(member);
-                            }
-                        });
+                // Edit button
+                btnEdit.setOnAction(event -> {
+                    Map<String, String> member = getTableRow().getItem();
 
-                        // Cancel button
-                        btnCancel.setOnAction(event -> cancelEditing());
-                    }
-
-                    @Override
-                    protected void updateItem(Void item, boolean empty) {
-                        super.updateItem(item, empty);
-
-                        if (empty || getTableRow() == null || getTableRow().getItem() == null) {
-                            setGraphic(null);
-                            return;
-                        }
-
-                        Map<String, String> member = getTableRow().getItem();
-                        String memberId = member.get("member_id");
-
-                        if (editingMemberId != null && editingMemberId.equals(memberId)) {
-                            setGraphic(editButtons);
-                        } else {
-                            btnEdit.setDisable(editingMemberId != null);
-                            btnDelete.setDisable(editingMemberId != null);
-                            setGraphic(normalButtons);
-                        }
+                    if (member != null && editingMemberId == null) {
+                        startEditing(member);
                     }
                 });
+
+                // Delete button
+                btnDelete.setOnAction(event -> {
+                    Map<String, String> member = getTableRow().getItem();
+
+                    if (member != null) {
+                        deleteMember(member);
+                    }
+                });
+
+                // Save button
+                btnSave.setOnAction(event -> {
+                    Map<String, String> member = getTableRow().getItem();
+
+                    if (member != null) {
+                        saveMember(member);
+                    }
+                });
+
+                // Cancel button
+                btnCancel.setOnAction(event -> cancelEditing());
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty || getTableRow() == null || getTableRow().getItem() == null) {
+                    setGraphic(null);
+                    return;
+                }
+
+                Map<String, String> member = getTableRow().getItem();
+                String memberId = member.get("member_id");
+
+                if (editingMemberId != null && editingMemberId.equals(memberId)) {
+
+                    setGraphic(editButtons);
+
+                } else {
+
+                    btnEdit.setDisable(editingMemberId != null);
+                    btnDelete.setDisable(editingMemberId != null);
+
+                    setGraphic(normalButtons);
+                }
+            }
+        });
     }
+
+
+    // Button styling method
+    private void styleButton(Button button, String normalColor, String hoverColor) {
+
+        button.setMinWidth(68);
+        button.setMinHeight(29);
+        button.setStyle(
+                "-fx-background-color: " + normalColor + ";" +
+                        "-fx-text-fill: white;" +
+                        "-fx-font-size: 11px;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-background-radius: 7px;" +
+                        "-fx-border-radius: 7px;" +
+                        "-fx-cursor: hand;" +
+                        "-fx-padding: 5 9 5 9;"
+        );
+
+        button.setOnMouseEntered(event -> {
+            if (!button.isDisabled()) {
+                button.setStyle(
+                        "-fx-background-color: " + hoverColor + ";" +
+                                "-fx-text-fill: white;" +
+                                "-fx-font-size: 11px;" +
+                                "-fx-font-weight: bold;" +
+                                "-fx-background-radius: 7px;" +
+                                "-fx-border-radius: 7px;" +
+                                "-fx-cursor: hand;" +
+                                "-fx-padding: 5 9 5 9;"
+                );
+            }
+        });
+
+        button.setOnMouseExited(event -> {
+            if (!button.isDisabled()) {
+                button.setStyle(
+                        "-fx-background-color: " + normalColor + ";" +
+                                "-fx-text-fill: white;" +
+                                "-fx-font-size: 11px;" +
+                                "-fx-font-weight: bold;" +
+                                "-fx-background-radius: 7px;" +
+                                "-fx-border-radius: 7px;" +
+                                "-fx-cursor: hand;" +
+                                "-fx-padding: 5 9 5 9;"
+                );
+            }
+        });
+    }
+
 
     // Start editing selected row
     private void startEditing(Map<String, String> member) {

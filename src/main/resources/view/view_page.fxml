@@ -69,7 +69,7 @@
                   <TableColumn fx:id="colEmail" prefWidth="150.0" text="Email" />
                   <TableColumn fx:id="colBirthday" prefWidth="100.0" text="birthday" />
                   <TableColumn fx:id="colNIC" prefWidth="100.0" text="NIC" />
-                  <TableColumn fx:id="colActions" prefWidth="140.0" text="Action" />
+                  <TableColumn fx:id="colActions" prefWidth="175.0" text="Action" />
                </columns>
             </TableView>
          </children>
