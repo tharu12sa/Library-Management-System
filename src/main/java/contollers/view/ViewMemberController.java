@@ -18,9 +18,10 @@ public class ViewMemberController {
 
     public ObservableList<Map<String, String>> getAllMembers() {
         ObservableList<Map<String, String>> memberList = FXCollections.observableArrayList();
-        String sql = "SELECT member_id, member_name, address, email, birthday, nic FROM members ORDER BY member_id ASC";
+        String sql = "SELECT member_id, member_name, address, email, birthday, nic, created_at FROM members " +
+                "ORDER BY member_id ASC";
         try {
-            PreparedStatement preparedStatement =connection.prepareStatement(sql);
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
             ResultSet resultSet = preparedStatement.executeQuery();
 
             while (resultSet.next()) {
@@ -31,12 +32,12 @@ public class ViewMemberController {
                 row.put("email", resultSet.getString("email") != null ? resultSet.getString("email") : "");
                 row.put("birthday", resultSet.getString("birthday") != null ? resultSet.getString("birthday") : "");
                 row.put("nic", resultSet.getString("nic") != null ? resultSet.getString("nic") : "");
+                row.put("created_at", resultSet.getString("created_at") != null ? resultSet.getString("created_at") : "");
                 memberList.add(row);
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
-
 
         return memberList;
     }
@@ -58,7 +59,7 @@ public class ViewMemberController {
             System.err.println("Could not load registration years from DB: " + e.getMessage());
         }
         if (yearList.isEmpty()) {
-            yearList.addAll("2026", "2027", "2028","2029","2030");
+            yearList.addAll("2025","2026", "2027", "2028","2029","2030");
         }
 
         return yearList;

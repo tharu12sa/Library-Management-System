@@ -117,7 +117,7 @@ public class ViewPageController implements Initializable {
 
                 // 2. Registration Year filter
                 if (selectedYear != null && !selectedYear.equals("All Years") && !selectedYear.trim().isEmpty()) {
-                    String regDate = member.getOrDefault("register_date", "");
+                    String regDate = member.getOrDefault("created_at", "");
                     if (!regDate.startsWith(selectedYear.trim())) {
                         return false;
                     }
@@ -184,8 +184,8 @@ public class ViewPageController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         initializeColumns();
-        loadData();
         loadFilterOption();
         setupFiltering();
+        loadData();
     }
 }
