@@ -84,9 +84,7 @@ public class ViewPageController implements Initializable {
     private void loadData() {
         ObservableList<Map<String, String>> membersFromDb = viewMemberController.getAllMembers();
         masterMemberList.setAll(membersFromDb);
-        if (tblMembers != null) {
-            tblMembers.setItems(masterMemberList);
-        }
+        updateCountLabel();
 
     }
     private void loadFilterOption(){
@@ -101,8 +99,8 @@ public class ViewPageController implements Initializable {
         filteredMemberList = new FilteredList<>(masterMemberList, p -> true);
 
         Runnable applyFilter = () -> {
-            String searchText = txtSearch != null ? txtSearch.getText() : "";
-            String selectedYear = cmbFilterYear != null ? cmbFilterYear.getValue() : "All Years";
+            String searchText = txtSearch.getText();
+            String selectedYear = cmbFilterYear.getValue();
 
             filteredMemberList.setPredicate(member -> {
                 // 1. Text filter (Member ID, Name, NIC)
@@ -119,7 +117,7 @@ public class ViewPageController implements Initializable {
 
                 // 2. Registration Year filter
                 if (selectedYear != null && !selectedYear.equals("All Years") && !selectedYear.trim().isEmpty()) {
-                    String regDate = member.getOrDefault("register_date", "").trim();
+                    String regDate = member.getOrDefault("register_date", "");
                     if (!regDate.startsWith(selectedYear.trim())) {
                         return false;
                     }
@@ -131,20 +129,14 @@ public class ViewPageController implements Initializable {
             updateCountLabel();
         };
 
-        if (txtSearch != null) {
-            txtSearch.textProperty().addListener((obs, oldVal, newVal) -> applyFilter.run());
-        }
-        if (cmbFilterYear != null) {
-            cmbFilterYear.valueProperty().addListener((obs, oldVal, newVal) -> applyFilter.run());
-        }
 
-        if (tblMembers != null) {
+            txtSearch.textProperty().addListener((obs, oldVal, newVal) -> applyFilter.run());
+            cmbFilterYear.valueProperty().addListener((obs, oldVal, newVal) -> applyFilter.run());
             tblMembers.setItems(filteredMemberList);
-        }
     }
 
     private void updateCountLabel() {
-        if (lblMemberCount == null) return;
+
         int visibleCount = filteredMemberList != null ? filteredMemberList.size() : masterMemberList.size();
         int totalCount = masterMemberList.size();
         if (visibleCount == totalCount) {
