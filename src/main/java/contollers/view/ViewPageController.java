@@ -3,12 +3,11 @@ package contollers.view;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Button;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 
 import java.net.URL;
 import java.util.Map;
@@ -41,9 +40,16 @@ public class ViewPageController implements Initializable {
     private Button btnView;
 
     @FXML
+    private Label lblMemberCount;
+
+    @FXML
     private TableView<Map<String, String>> tblMembers;
 
+    @FXML
+    private ComboBox<String> cmbFilterYear;
 
+    @FXML
+    private TextField txtSearch;
 
     @FXML
     private TableColumn<Map<String, String>, String> colAddress;
@@ -64,6 +70,7 @@ public class ViewPageController implements Initializable {
     private TableColumn<Map<String, String>, String> colNIC;
 
     private ObservableList<Map<String, String>> masterMemberList = FXCollections.observableArrayList();
+    private FilteredList<Map<String, String>> filteredMemberList;
 
     private void initializeColumns() {
         colMemberID.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getOrDefault("member_id", "")));
@@ -82,7 +89,70 @@ public class ViewPageController implements Initializable {
         }
 
     }
+    private void loadFilterOption(){
+        ObservableList<String> years = FXCollections.observableArrayList();
+        years.add("All Years");
+        years.addAll(viewMemberController.getRegisterDate());
+        cmbFilterYear.setItems(years);
+        cmbFilterYear.setValue("All Years");
+    }
 
+    private void setupFiltering() {
+        filteredMemberList = new FilteredList<>(masterMemberList, p -> true);
+
+        Runnable applyFilter = () -> {
+            String searchText = txtSearch != null ? txtSearch.getText() : "";
+            String selectedYear = cmbFilterYear != null ? cmbFilterYear.getValue() : "All Years";
+
+            filteredMemberList.setPredicate(member -> {
+                // 1. Text filter (Member ID, Name, NIC)
+                if (searchText != null && !searchText.trim().isEmpty()) {
+                    String lower = searchText.trim().toLowerCase();
+                    String id = member.getOrDefault("member_id", "").toLowerCase();
+                    String name = member.getOrDefault("member_name", "").toLowerCase();
+                    String nic = member.getOrDefault("nic", "").toLowerCase();
+
+                    if (!id.contains(lower) && !name.contains(lower) && !nic.contains(lower)) {
+                        return false;
+                    }
+                }
+
+                // 2. Registration Year filter
+                if (selectedYear != null && !selectedYear.equals("All Years") && !selectedYear.trim().isEmpty()) {
+                    String regDate = member.getOrDefault("register_date", "").trim();
+                    if (!regDate.startsWith(selectedYear.trim())) {
+                        return false;
+                    }
+                }
+
+                return true;
+            });
+
+            updateCountLabel();
+        };
+
+        if (txtSearch != null) {
+            txtSearch.textProperty().addListener((obs, oldVal, newVal) -> applyFilter.run());
+        }
+        if (cmbFilterYear != null) {
+            cmbFilterYear.valueProperty().addListener((obs, oldVal, newVal) -> applyFilter.run());
+        }
+
+        if (tblMembers != null) {
+            tblMembers.setItems(filteredMemberList);
+        }
+    }
+
+    private void updateCountLabel() {
+        if (lblMemberCount == null) return;
+        int visibleCount = filteredMemberList != null ? filteredMemberList.size() : masterMemberList.size();
+        int totalCount = masterMemberList.size();
+        if (visibleCount == totalCount) {
+            lblMemberCount.setText("Total: " + totalCount + " Members");
+        } else {
+            lblMemberCount.setText("Showing: " + visibleCount + " of " + totalCount + " Members");
+        }
+    }
     @FXML
     void btnAddBookOnAction(ActionEvent event) {
 
@@ -123,5 +193,7 @@ public class ViewPageController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         initializeColumns();
         loadData();
+        loadFilterOption();
+        setupFiltering();
     }
 }
