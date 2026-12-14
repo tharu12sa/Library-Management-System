@@ -63,12 +63,13 @@
          <children>
             <TableView fx:id="tblMembers" editable="true" layoutX="22.0" layoutY="26.0" prefHeight="391.0" prefWidth="611.0" styleClass="modern-table">
                <columns>
-                  <TableColumn fx:id="colMemberID" prefWidth="122.4000244140625" text="Member ID" />
-                  <TableColumn fx:id="colMemberName" prefWidth="116.79998779296875" text="Name" />
-                  <TableColumn fx:id="colAddress" prefWidth="86.39996337890625" text="Address" />
-                  <TableColumn fx:id="colEmail" prefWidth="103.199951171875" text="Email" />
-                  <TableColumn fx:id="colBirthday" prefWidth="100.800048828125" text="birthday" />
-                  <TableColumn fx:id="colNIC" prefWidth="83.199951171875" text="NIC" />
+                  <TableColumn fx:id="colMemberID" prefWidth="103.99993896484375" text="Member ID" />
+                  <TableColumn fx:id="colMemberName" prefWidth="130.0" text="Name" />
+                  <TableColumn fx:id="colAddress" prefWidth="200.0" text="Address" />
+                  <TableColumn fx:id="colEmail" prefWidth="150.0" text="Email" />
+                  <TableColumn fx:id="colBirthday" prefWidth="100.0" text="birthday" />
+                  <TableColumn fx:id="colNIC" prefWidth="100.0" text="NIC" />
+                  <TableColumn fx:id="colActions" prefWidth="140.0" text="Action" />
                </columns>
             </TableView>
          </children>

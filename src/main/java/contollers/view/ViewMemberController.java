@@ -1,3 +1,4 @@
+
 package contollers.view;
 
 import db.DBConnection;
@@ -18,51 +19,93 @@ public class ViewMemberController {
 
     public ObservableList<Map<String, String>> getAllMembers() {
         ObservableList<Map<String, String>> memberList = FXCollections.observableArrayList();
-        String sql = "SELECT member_id, member_name, address, email, birthday, nic, created_at FROM members " +
-                "ORDER BY member_id ASC";
-        try {
-            PreparedStatement preparedStatement = connection.prepareStatement(sql);
-            ResultSet resultSet = preparedStatement.executeQuery();
+        String sql = "SELECT member_id, member_name, address, email, " +
+                "birthday, nic, created_at FROM members ORDER BY member_id ASC";
 
-            while (resultSet.next()) {
+        try (PreparedStatement ps = connection.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
                 Map<String, String> row = new HashMap<>();
-                row.put("member_id", resultSet.getString("member_id") != null ? resultSet.getString("member_id") : "");
-                row.put("member_name", resultSet.getString("member_name") != null ? resultSet.getString("member_name") : "");
-                row.put("address", resultSet.getString("address") != null ? resultSet.getString("address") : "");
-                row.put("email", resultSet.getString("email") != null ? resultSet.getString("email") : "");
-                row.put("birthday", resultSet.getString("birthday") != null ? resultSet.getString("birthday") : "");
-                row.put("nic", resultSet.getString("nic") != null ? resultSet.getString("nic") : "");
-                row.put("created_at", resultSet.getString("created_at") != null ? resultSet.getString("created_at") : "");
+
+                row.put("member_id", rs.getString("member_id"));
+                row.put("member_name", rs.getString("member_name"));
+                row.put("address", rs.getString("address"));
+                row.put("email", rs.getString("email"));
+                row.put("birthday", rs.getString("birthday"));
+                row.put("nic", rs.getString("nic"));
+                row.put("created_at", rs.getString("created_at"));
+
+                row.replaceAll((key, value) -> value == null ? "" : value);
                 memberList.add(row);
             }
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
 
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return memberList;
     }
 
-    public ObservableList<String> getRegisterDate(){
+
+    public ObservableList<String> getRegisterDate() {
         ObservableList<String> yearList = FXCollections.observableArrayList();
-        String sql ="SELECT DISTINCT YEAR(created_at) AS reg_year FROM members WHERE created_at IS NOT NULL" +
-                " ORDER BY reg_year DESC";
-        try {
-            PreparedStatement preparedStatement = connection.prepareStatement(sql);
-            ResultSet resultSet = preparedStatement.executeQuery();
-            while (resultSet.next()) {
-                String year = resultSet.getString("reg_year");
+        String sql = "SELECT DISTINCT YEAR(created_at) AS reg_year " +
+                "FROM members WHERE created_at IS NOT NULL ORDER BY reg_year DESC";
+
+        try (PreparedStatement ps = connection.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                String year = rs.getString("reg_year");
                 if (year != null && !year.isBlank()) {
                     yearList.add(year);
                 }
             }
         } catch (SQLException e) {
-            System.err.println("Could not load registration years from DB: " + e.getMessage());
+            e.printStackTrace();
         }
-        if (yearList.isEmpty()) {
-            yearList.addAll("2025","2026", "2027", "2028","2029","2030");
-        }
-
         return yearList;
     }
 
+    // Update member
+    public boolean updateMember(
+            String memberId,
+            String name,
+            String address,
+            String email,
+            String birthday,
+            String nic) {
+
+        String sql = "UPDATE members SET member_name = ?, " +
+                "address = ?, email = ?, birthday = ?, nic = ? WHERE member_id = ?";
+
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+
+            ps.setString(1, name);
+            ps.setString(2, address);
+            ps.setString(3, email);
+            ps.setString(4, birthday);
+            ps.setString(5, nic);
+            ps.setString(6, memberId);
+
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    // Delete member
+    public boolean deleteMember(String memberId) {
+
+        String sql = "DELETE FROM members WHERE member_id = ?";
+
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, memberId);
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 }
