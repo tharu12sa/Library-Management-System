@@ -52,20 +52,20 @@
                     </VBox.margin>
                 </Button>
             </children></VBox>
-      <Pane layoutX="238.0" layoutY="115.0" prefHeight="59.0" prefWidth="653.0">
+      <Pane layoutX="238.0" layoutY="115.0" prefHeight="59.0" prefWidth="653.0" styleClass="filter-bar-card">
          <children>
-            <ComboBox fx:id="cmbFilterYear" layoutX="345.0" layoutY="18.0" prefWidth="150.0" />
-            <TextField fx:id="txtSearch" layoutX="24.0" layoutY="18.0" prefHeight="23.0" prefWidth="267.0" />
-            <Label fx:id="lblMemberCount" layoutX="547.0" layoutY="21.0" prefHeight="15.0" prefWidth="80.0" text="Total : 0 Members" />
+            <ComboBox fx:id="cmbFilterYear" layoutX="345.0" layoutY="18.0" prefWidth="150.0" styleClass="modern-date-picker" />
+            <TextField fx:id="txtSearch" layoutX="23.0" layoutY="11.0" prefHeight="23.0" prefWidth="267.0" styleClass="modern-input" />
+            <Label fx:id="lblMemberCount" layoutX="518.0" layoutY="13.0" prefHeight="33.0" prefWidth="110.0" styleClass="count-badge-label" text="Total : 0 Members" />
          </children>
       </Pane>
-      <Pane layoutX="238.0" layoutY="218.0" prefHeight="432.0" prefWidth="654.0">
+      <Pane layoutX="238.0" layoutY="218.0" prefHeight="432.0" prefWidth="654.0" styleClass="filter-bar-card">
          <children>
-            <TableView fx:id="tblMembers" editable="true" layoutX="22.0" layoutY="26.0" prefHeight="391.0" prefWidth="611.0">
+            <TableView fx:id="tblMembers" editable="true" layoutX="22.0" layoutY="26.0" prefHeight="391.0" prefWidth="611.0" styleClass="modern-table">
                <columns>
-                  <TableColumn fx:id="colMemberID" prefWidth="85.5999755859375" text="Member ID" />
-                  <TableColumn fx:id="colMemberName" prefWidth="123.20001220703125" text="Name" />
-                  <TableColumn fx:id="colAddress" prefWidth="113.60003662109375" text="Address" />
+                  <TableColumn fx:id="colMemberID" prefWidth="122.4000244140625" text="Member ID" />
+                  <TableColumn fx:id="colMemberName" prefWidth="116.79998779296875" text="Name" />
+                  <TableColumn fx:id="colAddress" prefWidth="86.39996337890625" text="Address" />
                   <TableColumn fx:id="colEmail" prefWidth="103.199951171875" text="Email" />
                   <TableColumn fx:id="colBirthday" prefWidth="100.800048828125" text="birthday" />
                   <TableColumn fx:id="colNIC" prefWidth="83.199951171875" text="NIC" />
@@ -74,8 +74,8 @@
          </children>
       </Pane>
     </children>
-    <stylesheets>
-        <URL value="@../css/main-ui.css" />
-        <URL value="@../css/bookPage and memberPage.css" />
-    </stylesheets>
+   <stylesheets>
+      <URL value="@../css/main-ui.css" />
+      <URL value="@../css/view-page.css" />
+   </stylesheets>
 </AnchorPane>
