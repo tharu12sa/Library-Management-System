@@ -94,10 +94,7 @@ public class BookPageController implements Initializable {
 
     }
 
-    @FXML
-    void btnIssuseBookOnAction(ActionEvent event) {
 
-    }
 
     @FXML
     void btnReturnBookOnAction(ActionEvent event) {

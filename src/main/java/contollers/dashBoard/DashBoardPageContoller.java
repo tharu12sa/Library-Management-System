@@ -77,11 +77,6 @@ public class DashBoardPageContoller implements Initializable {
     }
 
     @FXML
-    void btnIssuseBookOnAction(ActionEvent event) {
-
-    }
-
-    @FXML
     void btnReturnBookOnAction(ActionEvent event) {
 
     }
@@ -93,6 +88,7 @@ public class DashBoardPageContoller implements Initializable {
 
     @FXML
     public void btnIssuseOnAction(ActionEvent actionEvent) {
+        SceneManager.switchPage("/view/issue_book_page.fxml");
     }
 
     @FXML
@@ -104,6 +100,7 @@ public class DashBoardPageContoller implements Initializable {
     }
 
     public void btnQAViewOnActoin(ActionEvent actionEvent) {
+        SceneManager.switchPage("/view/view_page.fxml");
 
     }
 
